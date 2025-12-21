@@ -41,4 +41,36 @@ public class StudentController {
     public StudentResponse addStudent(@RequestBody StudentRequest request) {
         return studentService.addStudent(request);
     }
+
+    @Operation(summary = "刪除學生", description = "根據學生ID刪除學生資料")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "刪除成功"),
+            @ApiResponse(responseCode = "404", description = "此學生未找到")
+    })
+    @DeleteMapping("/{id}")
+    public void deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+    }
+
+    @Operation(summary = "批量刪除學生", description = "根據多個學生ID刪除學生資料")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "刪除成功"),
+            @ApiResponse(responseCode = "404", description = "部分或全部學生未找到"),
+            @ApiResponse(responseCode = "400", description = "請求格式錯誤")
+    })
+    @DeleteMapping("/batch-delete")
+    public void deleteStudents(@RequestBody List<Long> ids) {
+        studentService.deleteStudentsBatch(ids);
+    }
+
+    @Operation(summary = "更新學生資料", description = "根據學生ID更新學生資料")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "更新成功"),
+            @ApiResponse(responseCode = "404", description = "此學生未找到"),
+            @ApiResponse(responseCode = "400", description = "請求格式錯誤")
+    })
+    @PutMapping("/{id}")
+    public void updateStudent(@PathVariable Long id, @RequestBody StudentRequest request) {
+        studentService.updateStudent(id, request);
+    }
 }

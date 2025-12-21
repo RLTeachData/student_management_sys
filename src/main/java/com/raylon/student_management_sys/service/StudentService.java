@@ -31,4 +31,21 @@ public class StudentService {
         Student saved = studentRepository.save(student);
         return new StudentResponse(saved.getId(), saved.getName(), saved.getAge(), saved.getDepartment());
     }
+
+    public void deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
+
+    public void deleteStudentsBatch(List<Long> ids) {
+        List<Student> students = studentRepository.findAllById(ids);
+        studentRepository.deleteAllInBatch(students);
+    }
+
+    public void updateStudent(Long id, StudentRequest request) {
+        Student student = studentRepository.findById(id).orElseThrow(() -> new RuntimeException("Student not found"));
+        student.setName(request.getName());
+        student.setAge(request.getAge());
+        student.setDepartment(request.getDepartment());
+        studentRepository.save(student);
+    }
 }
